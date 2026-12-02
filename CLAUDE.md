@@ -130,8 +130,9 @@ npx tsx scripts/calibrate-from-photos.ts   # Recalibra JOINT_CALIBRATION desde l
 
 ### Styling
 - Tailwind CSS utility classes only - no custom CSS files per component
-- iOS-inspired design: rounded corners, subtle shadows, blue (#007AFF) primary
-- Background: `bg-gray-50` (#F2F2F7), cards: white with `border-gray-100`
+- Identidad "Anatomía" (D18, la de la memoria del estudio): Sora + JetBrains Mono (`font-mono` para códigos P-xxx y etiquetas), acento `brand-500` (#00A3A1), botones `brand-600`, avisos con `heat-*`. Sólo modo claro
+- Tokens en `src/app/globals.css` (la escala `gray-*` está redefinida a grises fríos); marca y mano en `src/components/brand/`
+- Background: blanco o `bg-gray-50` (#F3F6F9), cards: white with `border-gray-200`
 - Mobile-first responsive design
 
 ### State Management

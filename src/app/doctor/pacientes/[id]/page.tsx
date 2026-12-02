@@ -103,7 +103,7 @@ function BackLink() {
   return (
     <Link
       href="/doctor"
-      className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900"
+      className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600"
     >
       <ChevronLeft size={16} />
       Pacientes
@@ -134,13 +134,13 @@ function Header({
     <header className="flex items-start justify-between gap-3 flex-wrap">
       <div className="space-y-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <h1 className="text-2xl font-semibold tracking-tight truncate">{externalId}</h1>
+          <h1 className="font-mono text-[28px] font-semibold tracking-tight truncate">{externalId}</h1>
           {discharged ? (
             <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-gray-100 text-gray-600">
               Dado de alta
             </span>
           ) : (
-            <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-50 text-emerald-700">
+            <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-brand-50 text-brand-700">
               Activo
             </span>
           )}
@@ -175,19 +175,29 @@ function Header({
   );
 }
 
+/** Secciones numeradas como en la memoria del estudio: número, título y filete. */
 function Section({
+  number,
   title,
   children,
   actions,
 }: {
+  number: number;
   title: string;
   children: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   return (
-    <section className="bg-white border border-gray-100 rounded-2xl p-5">
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+    <section className="bg-white border border-gray-200 rounded-2xl p-5">
+      <div className="flex items-center gap-3 mb-4">
+        <span
+          aria-hidden
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 font-mono text-[13px] font-medium text-white"
+        >
+          {number}
+        </span>
+        <h2 className="text-[17px] font-semibold tracking-tight text-gray-900">{title}</h2>
+        <span aria-hidden className="h-px flex-1 bg-gray-200" />
         {actions}
       </div>
       {children}
@@ -203,9 +213,9 @@ function AccessSection({
   accessUrl: string;
 }) {
   return (
-    <Section title="Acceso del paciente" actions={<PrintButton />}>
+    <Section number={1} title="Acceso del paciente" actions={<PrintButton />}>
       <div className="flex flex-col sm:flex-row gap-5 items-start">
-        <div className="w-32 h-32 sm:w-40 sm:h-40 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center overflow-hidden shrink-0">
+        <div className="w-32 h-32 sm:w-40 sm:h-40 bg-white border border-gray-200 rounded-2xl flex items-center justify-center overflow-hidden shrink-0">
           <Image
             src={`/api/doctor/patients/${patient.id}/qr.png`}
             alt={`QR del paciente ${patient.external_id}`}
@@ -224,10 +234,10 @@ function AccessSection({
 
         <div className="flex-1 min-w-0 space-y-3">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-gray-500 mb-1">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 mb-1">
               URL del paciente
             </p>
-            <p className="text-sm text-gray-900 break-all bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 font-mono">
+            <p className="text-sm text-gray-900 break-all bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 font-mono">
               {accessUrl}
             </p>
           </div>
@@ -251,6 +261,7 @@ function PrescriptionsSection({
 }) {
   return (
     <Section
+      number={2}
       title="Prescripciones activas"
       actions={<NewPrescriptionDialog patientId={patientId} exercises={exercises} />}
     >
@@ -298,7 +309,7 @@ function PrescriptionsSection({
 
 function AdherenceSection({ adherence }: { adherence: AdherenceRow | null }) {
   return (
-    <Section title="Adherencia">
+    <Section number={3} title="Adherencia">
       {adherence ? (
         // B-13 / D12: total adherence is the headline number ("¿está
         // cumpliendo su tratamiento?"); the last-7-days view is the early
@@ -337,9 +348,9 @@ function AdherenceCard({
   sub: string;
 }) {
   return (
-    <div className="rounded-xl bg-gray-50 border border-gray-100 p-4">
-      <p className="text-[11px] uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="text-2xl font-semibold tabular-nums text-gray-900 mt-1">
+    <div className="rounded-xl bg-gray-50 border border-gray-200 p-4">
+      <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">{label}</p>
+      <p className="font-mono text-[28px] font-semibold tabular-nums tracking-tight text-gray-900 mt-1">
         {pct != null ? `${Math.round(pct)}%` : '—'}
       </p>
       <p className="text-xs text-gray-500 mt-0.5">{sub}</p>
@@ -354,7 +365,7 @@ function AdherenceCard({
 
 function ProgressionSection({ progression }: { progression: ProgressionResponse | null }) {
   return (
-    <Section title="Progresión angular">
+    <Section number={4} title="Progresión angular">
       <ProgressionChart data={progression} />
     </Section>
   );
@@ -363,18 +374,18 @@ function ProgressionSection({ progression }: { progression: ProgressionResponse 
 function SessionsSection({ sessions }: { sessions: SessionRow[] }) {
   if (sessions.length === 0) {
     return (
-      <Section title="Sesiones recientes">
+      <Section number={5} title="Sesiones recientes">
         <p className="text-sm text-gray-500">El paciente todavía no ha completado sesiones.</p>
       </Section>
     );
   }
 
   return (
-    <Section title="Sesiones recientes">
+    <Section number={5} title="Sesiones recientes">
       <div className="overflow-x-auto -mx-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] uppercase tracking-wide text-gray-500">
+            <tr className="text-left font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">
               <th className="px-2 py-2 font-medium">Fecha</th>
               <th className="px-2 py-2 font-medium">Ejercicio</th>
               <th className="px-2 py-2 font-medium">Reps</th>

@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { LockIcon } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase';
+import { HandArt } from '@/components/brand/HandArt';
+import { HeatStrip } from '@/components/brand/HeatStrip';
+import { MouLogo } from '@/components/brand/MouLogo';
 
 const ERROR_MESSAGES: Record<string, string> = {
   no_access: 'Esta cuenta no tiene acceso al panel.',
@@ -50,66 +52,78 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-white flex items-center justify-center relative overflow-hidden font-sans antialiased">
-      <div className="w-full max-w-[384px] p-10 bg-white rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50 mx-4">
-        <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center mb-6 text-blue-500">
-            <LockIcon size={24} strokeWidth={2} />
+    <div className="min-h-screen w-full bg-white grid lg:grid-cols-2 antialiased">
+      <div className="flex flex-col px-6 sm:px-12 py-8">
+        <header className="flex items-center justify-between gap-4 pb-5 border-b border-gray-200">
+          <MouLogo />
+          <HeatStrip className="w-32 sm:w-44" />
+        </header>
+
+        <div className="flex-1 flex items-center">
+          <div className="w-full max-w-sm mx-auto py-12">
+            <h1 className="text-[34px] font-semibold leading-[1.02] tracking-[-0.035em] text-gray-900">
+              ESTUDIO PILOTO <span className="text-brand-500">MOU</span>
+            </h1>
+            <p className="mt-4 text-[15px] font-medium leading-snug text-gray-700">
+              Panel del médico · rehabilitación de la mano asistida por inteligencia artificial
+            </p>
+            {error && (
+              <div className="mt-6 w-full bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-3 py-2">
+                {error}
+              </div>
+            )}
+
+            <form className="mt-8 space-y-4" onSubmit={handleLogin}>
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="email" className="block font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 ml-1">
+                    Correo electrónico
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    autoComplete="username"
+                    placeholder="javi@mou.local"
+                    className="w-full h-12 px-4 bg-white border border-gray-200 rounded-xl text-[16px] text-gray-900 placeholder-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="password" className="block font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 ml-1">
+                    Contraseña
+                  </label>
+                  <input
+                    type="password"
+                    id="password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    className="w-full h-12 px-4 bg-white border border-gray-200 rounded-xl text-[16px] text-gray-900 placeholder-gray-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={loading || !email || !password}
+                  className="w-full h-12 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 disabled:bg-brand-300 text-white text-[16px] font-semibold rounded-xl flex items-center justify-center"
+                >
+                  {loading ? 'Iniciando…' : 'Iniciar sesión'}
+                </button>
+              </div>
+            </form>
           </div>
-          <h1 className="text-[28px] font-semibold text-gray-900 tracking-tight">Mou</h1>
-          <p className="text-[15px] text-gray-500 mt-2">Panel del doctor</p>
-          {error && (
-            <div className="mt-4 w-full bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">
-              {error}
-            </div>
-          )}
         </div>
+      </div>
 
-        <form className="space-y-4" onSubmit={handleLogin}>
-          <div className="space-y-4">
-            <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-[13px] font-medium text-gray-500 ml-1">
-                Correo electrónico
-              </label>
-              <input
-                type="email"
-                id="email"
-                autoComplete="username"
-                placeholder="javi@mou.local"
-                className="w-full h-11 px-4 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 placeholder-[#C7C7CC] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-[13px] font-medium text-gray-500 ml-1">
-                Contraseña
-              </label>
-              <input
-                type="password"
-                id="password"
-                autoComplete="current-password"
-                placeholder="••••••••"
-                className="w-full h-11 px-4 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 placeholder-[#C7C7CC] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={loading || !email || !password}
-              className="w-full h-11 bg-[#007AFF] hover:bg-[#0069D9] active:bg-[#005BB5] disabled:bg-blue-300 text-white text-[17px] font-semibold rounded-[10px] flex items-center justify-center"
-            >
-              {loading ? 'Iniciando…' : 'Iniciar sesión'}
-            </button>
-          </div>
-        </form>
+      <div className="hidden lg:flex items-center justify-center bg-[radial-gradient(closest-side,var(--color-brand-50),#fff)] border-l border-gray-100">
+        <HandArt className="h-[72vh] max-h-[640px] w-auto" />
       </div>
     </div>
   );

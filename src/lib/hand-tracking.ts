@@ -108,13 +108,13 @@ export const PALM_CONNECTIONS: [number, number][] = [
 // --- Drawing utilities ---
 
 const FINGER_LINE_COLOR: Record<FingerStatus, string> = {
-  normal:   '#22D3EE', // cyan-400
+  normal:   '#2EC4C0', // brand teal, bright enough over video
   injured:  '#FB923C', // orange-400
   amputated: '#6B7280', // gray-500
 };
 
 const POINT_COLOR: Record<FingerStatus, string> = {
-  normal:   '#67E8F9', // cyan-300 – slightly brighter for dots
+  normal:   '#8FD3CF', // brand-300 – slightly brighter for dots
   injured:  '#FDBA74', // orange-300
   amputated: '#9CA3AF', // gray-400
 };
@@ -158,8 +158,8 @@ export function drawHand(
   const px = (lm: Point) =>
     toCanvas(lm, videoWidth, videoHeight, canvasWidth, canvasHeight);
 
-  // Palm connections – subtle sky line
-  ctx.strokeStyle = '#0EA5E9';
+  // Palm connections – brand teal line
+  ctx.strokeStyle = '#00A3A1';
   ctx.lineWidth = 1.5;
   ctx.setLineDash([]);
   PALM_CONNECTIONS.forEach(([a, b]) => {

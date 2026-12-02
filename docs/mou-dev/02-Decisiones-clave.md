@@ -114,3 +114,12 @@
 **Consecuencia**: la calibración de **2026-06-06** (MCP 12,3 / 98,8) se tomó en la **quiralidad opuesta**, por lo que su `measuredOpen` del MCP tenía el signo cambiado: **queda invalidada** y la sustituye el ajuste goniométrico de 2026-09-09.
 
 **Enlaces**: [[12-Convencion-angular]] (sección "Convención de signo: anclada a la anatomía"), [[13-Tablero|IA-18]] (bug) e [[13-Tablero|IA-19]] (calibración goniométrica que lo destapó). Depende de [[02-Decisiones-clave#D16]] (herramienta de calibración) y afecta a [[02-Decisiones-clave#D10]] (normalización 0–90°).
+
+
+## D18 — Identidad visual "Anatomía", sólo modo claro (petición de Gorka, 2026-12-02)
+**Decisión**: la app (panel del médico, app del paciente, hoja del QR) adopta la misma estética que la memoria del estudio piloto (versión "Anatomía", GORA-27): tipografía **Sora** con **JetBrains Mono** para códigos y etiquetas, acento **turquesa `#00A3A1`** (botones en `#007F7D` por contraste), tinta `#0F1E2E` y grises fríos, **escala de calor** (`#FDF1DE → #B92B5C`) para avisos operativos, marca del dedo articulado y la mano dibujada con esqueleto. **Sólo modo claro**: Mou es biotech.
+
+**Implementación**: tokens en `src/app/globals.css` (`brand-*`, `heat-*` y la escala `gray-*` redefinida), componentes en `src/components/brand/` (`MouLogo`, `MouMark`, `HandArt`, `HeatStrip`). Sustituye la estética iOS (`#007AFF`, `#F2F2F7`).
+
+**Consecuencia**: [[13-Tablero|F-15]] (modo oscuro) queda parada.
+

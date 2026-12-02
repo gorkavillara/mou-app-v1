@@ -16,7 +16,7 @@ const STALE_HOURS = 48;
 
 /**
  * Small caption shown under the adherence row of every patient. Highlights
- * with a soft amber background once the gap exceeds 48h. The "on-track" and
+ * with a soft heat-scale background once the gap exceeds 48h. The "on-track" and
  * "fresh" variants are visually quiet — the doctor's attention should go to
  * the highlighted ones.
  */
@@ -31,7 +31,7 @@ export function LastSessionBadge({ lastSessionAt, variant }: Props) {
 
   if (variant === 'on-track' && !lastSessionAt) {
     return (
-      <span className="inline-block text-[11px] text-emerald-600">
+      <span className="inline-block text-[11px] text-brand-600">
         Al día
       </span>
     );
@@ -63,7 +63,7 @@ export function LastSessionBadge({ lastSessionAt, variant }: Props) {
     <span
       className={
         stale
-          ? 'inline-block text-[11px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md'
+          ? 'inline-block text-[11px] font-medium text-heat-500 bg-heat-100 px-1.5 py-0.5 rounded-md'
           : 'inline-block text-[11px] text-gray-500'
       }
     >

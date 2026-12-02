@@ -22,21 +22,21 @@ type Props = {
 };
 
 /**
- * One iOS-blue colour ramp shared between joints. Order matches the most
+ * One brand-teal colour ramp shared between joints. Order matches the most
  * common joints in the Fase 1 catalog (wrist + finger MCP/PIP/DIP).
  *
- * We deliberately stick to the brand blue family: clinical context favours
+ * We deliberately stick to the brand teal family: clinical context favours
  * legibility and one shared palette over rainbow charts. Tooltip carries the
  * joint label so colour ambiguity is not a UX problem.
  */
 const JOINT_COLORS: Record<string, string> = {
-  wrist: '#007AFF',
-  MCP: '#0A84FF',
-  PIP: '#5AC8FA',
-  DIP: '#0040A8',
+  wrist: '#00A3A1',
+  MCP: '#007F7D',
+  PIP: '#4DBDB9',
+  DIP: '#0B4140',
 };
 
-const FALLBACK_COLOR = '#007AFF';
+const FALLBACK_COLOR = '#00A3A1';
 
 const Y_AXIS_CAP = 110;
 
@@ -200,32 +200,32 @@ function ChartInner({
             );
           })}
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F2" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#E9EEF3" vertical={false} />
         <XAxis
           dataKey="day"
           tickFormatter={formatDayLabel}
           interval={xTickInterval}
-          stroke="#9CA3AF"
+          stroke="#8796A6"
           tick={{ fontSize: 11 }}
           tickLine={false}
-          axisLine={{ stroke: '#E5E7EB' }}
+          axisLine={{ stroke: '#DCE3EA' }}
         />
         <YAxis
           domain={[yMin, yMax]}
-          stroke="#9CA3AF"
+          stroke="#8796A6"
           tick={{ fontSize: 11 }}
           tickLine={false}
-          axisLine={{ stroke: '#E5E7EB' }}
+          axisLine={{ stroke: '#DCE3EA' }}
           tickFormatter={(v) => `${v}°`}
           width={42}
         />
         <Tooltip
           contentStyle={{
             background: 'white',
-            border: '1px solid #E5E7EB',
+            border: '1px solid #DCE3EA',
             borderRadius: 12,
             fontSize: 12,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+            boxShadow: '0 4px 12px rgba(15,30,46,0.06)',
           }}
           labelFormatter={(value) => formatTooltipDay(String(value))}
           formatter={(value, name) => {

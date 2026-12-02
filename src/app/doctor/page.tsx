@@ -52,7 +52,10 @@ export default async function DoctorPatientsPage({
   return (
     <div className="space-y-4">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Pacientes</h1>
+        <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">
+          Estudio piloto MOU
+        </p>
+        <h1 className="text-[28px] font-semibold tracking-[-0.03em]">Pacientes</h1>
         <p className="text-sm text-gray-500">
           {data
             ? `${patients.length} ${patients.length === 1 ? 'paciente' : 'pacientes'}`
@@ -92,11 +95,11 @@ export default async function DoctorPatientsPage({
               <li key={p.id}>
                 <Link
                   href={`/doctor/pacientes/${p.id}`}
-                  className="group flex items-center gap-4 bg-white border border-gray-100 rounded-2xl px-4 py-3 hover:border-gray-200 hover:shadow-sm active:bg-gray-50 transition-shadow"
+                  className="group flex items-center gap-4 bg-white border border-gray-200 rounded-2xl px-4 py-3 hover:border-brand-300 hover:bg-brand-50/40 active:bg-brand-50 transition-colors"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-semibold text-gray-900 truncate">
+                      <span className="font-mono text-base font-semibold text-gray-900 truncate">
                         {p.external_id}
                       </span>
                       <StatusBadge discharged={discharged} />
@@ -132,7 +135,7 @@ export default async function DoctorPatientsPage({
 
                   <ArrowUpRight
                     size={18}
-                    className="text-gray-300 group-hover:text-gray-500"
+                    className="text-gray-300 group-hover:text-brand-500"
                   />
                 </Link>
 
@@ -178,7 +181,7 @@ function StatusBadge({ discharged }: { discharged: boolean }) {
     );
   }
   return (
-    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-50 text-emerald-700">
+    <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-brand-50 text-brand-700">
       Activo
     </span>
   );
@@ -187,7 +190,7 @@ function StatusBadge({ discharged }: { discharged: boolean }) {
 function EmptyState({ search, status }: { search: string; status: StatusFilter }) {
   const filtering = !!search || status !== 'all';
   return (
-    <div className="relative rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-12 text-center">
+    <div className="relative rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
       <p className="text-sm font-medium text-gray-700">
         {filtering ? 'Sin resultados con esos filtros.' : 'Aún no hay pacientes.'}
       </p>
@@ -199,7 +202,7 @@ function EmptyState({ search, status }: { search: string; status: StatusFilter }
       {!filtering && (
         <div
           aria-hidden
-          className="hidden sm:block absolute -top-3 right-6 text-2xl text-[#007AFF] rotate-45 select-none"
+          className="hidden sm:block absolute -top-3 right-6 text-2xl text-brand-600 rotate-45 select-none"
         >
           ↗
         </div>

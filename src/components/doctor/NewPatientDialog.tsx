@@ -164,7 +164,7 @@ export function NewPatientDialog({ open, onClose }: Props) {
               placeholder="HC-48721"
               value={externalId}
               onChange={(e) => setExternalId(e.target.value)}
-              className="w-full h-11 px-4 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 placeholder-[#C7C7CC] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+              className="w-full h-11 px-4 bg-white border border-gray-200 rounded-[10px] text-[17px] text-gray-900 placeholder-gray-300 focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
             />
           </div>
 
@@ -178,7 +178,7 @@ export function NewPatientDialog({ open, onClose }: Props) {
               onChange={(e) =>
                 setPathology(e.target.value as '' | 'flexor' | 'extensor' | 'otros')
               }
-              className="w-full h-11 px-3 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+              className="w-full h-11 px-3 bg-white border border-gray-200 rounded-[10px] text-[17px] text-gray-900 focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
             >
               <option value="">Sin especificar</option>
               <option value="flexor">Flexor</option>
@@ -207,7 +207,7 @@ export function NewPatientDialog({ open, onClose }: Props) {
               type="date"
               value={surgeryDate}
               onChange={(e) => setSurgeryDate(e.target.value)}
-              className="w-full h-11 px-4 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 placeholder-[#C7C7CC] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+              className="w-full h-11 px-4 bg-white border border-gray-200 rounded-[10px] text-[17px] text-gray-900 placeholder-gray-300 focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
             />
           </div>
 
@@ -223,7 +223,7 @@ export function NewPatientDialog({ open, onClose }: Props) {
               placeholder="Tenorrafia FDP 5º dedo"
               value={surgeryNote}
               onChange={(e) => setSurgeryNote(e.target.value)}
-              className="w-full h-11 px-4 bg-white border border-[#E5E5EA] rounded-[10px] text-[17px] text-gray-900 placeholder-[#C7C7CC] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+              className="w-full h-11 px-4 bg-white border border-gray-200 rounded-[10px] text-[17px] text-gray-900 placeholder-gray-300 focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
             />
             <p className="text-xs text-gray-500 ml-1">
               Solo descripción clínica. Nunca incluyas el nombre del paciente.
@@ -249,7 +249,7 @@ export function NewPatientDialog({ open, onClose }: Props) {
           <button
             type="submit"
             disabled={submitting || !externalId || injuredFingers.length === 0}
-            className="h-10 px-4 bg-[#007AFF] hover:bg-[#0069D9] active:bg-[#005BB5] disabled:bg-blue-300 text-white text-sm font-semibold rounded-xl"
+            className="h-10 px-4 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 disabled:bg-brand-300 text-white text-sm font-semibold rounded-xl"
           >
             {submitting ? 'Creando…' : 'Crear paciente'}
           </button>

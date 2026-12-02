@@ -10,9 +10,9 @@ function clamp(n: number) {
 }
 
 function colorFor(pct: number) {
-  if (pct >= 80) return 'bg-emerald-500';
-  if (pct >= 60) return 'bg-amber-500';
-  return 'bg-red-500';
+  if (pct >= 80) return 'bg-brand-500';
+  if (pct >= 60) return 'bg-heat-300';
+  return 'bg-heat-400';
 }
 
 export function AdherenceBar({ pct, showLabel = true, size = 'md' }: Props) {
@@ -34,7 +34,7 @@ export function AdherenceBar({ pct, showLabel = true, size = 'md' }: Props) {
         />
       </div>
       {showLabel && (
-        <span className="text-xs font-medium text-gray-600 tabular-nums w-9 text-right">
+        <span className="font-mono text-xs font-medium text-gray-700 tabular-nums w-9 text-right">
           {value}%
         </span>
       )}

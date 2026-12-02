@@ -1209,16 +1209,16 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
 
   if (phase === 'intro') {
     return (
-      <main className="min-h-screen bg-[#F2F2F7]">
+      <main className="min-h-screen bg-gray-50">
         <div className="mx-auto w-full max-w-[520px] px-5 pt-6 pb-12">
           <Link
             href={`/p/${token}`}
-            className="inline-flex items-center gap-1 text-[15px] text-[#007AFF]"
+            className="inline-flex items-center gap-1 text-[15px] text-brand-600"
           >
             <ArrowLeft size={18} aria-hidden /> Volver
           </Link>
           <section className="mt-10">
-            <p className="text-[13px] font-medium uppercase tracking-wider text-[#007AFF]">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-brand-600">
               Ejercicio
             </p>
             <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-tight text-gray-900">
@@ -1228,7 +1228,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             {/* repeticiones, 4 veces al día"). Patients get lost on raw totals. */}
             <p
               data-testid="dose-sentence"
-              className="mt-2 text-[18px] font-semibold leading-snug text-[#007AFF]"
+              className="mt-2 text-[18px] font-semibold leading-snug text-brand-600"
             >
               {doseSentence}
             </p>
@@ -1245,7 +1245,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
           </section>
 
           {/* Exercise animation. */}
-          <section className="mt-6 flex justify-center rounded-2xl border border-gray-100 bg-white p-5">
+          <section className="mt-6 flex justify-center rounded-2xl border border-gray-200 bg-white p-5">
             <ExerciseAnimation exerciseCode={exercise.code} className="h-40 w-40" />
           </section>
 
@@ -1254,7 +1254,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
           {/* repeticiones). El estudio usa identificadores anónimos, sin PII. */}
           <div
             data-testid="privacy-notice"
-            className="mt-4 flex items-start gap-2 rounded-2xl border border-[#34C759]/30 bg-[#34C759]/10 p-4 text-[14px] leading-snug text-[#1B5E20]"
+            className="mt-4 flex items-start gap-2 rounded-2xl border border-brand-500/30 bg-brand-500/10 p-4 text-[14px] leading-snug text-brand-800"
           >
             <span aria-hidden className="text-[18px] leading-none">🔒</span>
             <span>
@@ -1269,7 +1269,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
           {/* hand is in PROFILE, not facing the camera. Prominent callout. */}
           <div
             data-testid="profile-instruction"
-            className="mt-4 flex items-start gap-2 rounded-2xl border border-[#007AFF]/20 bg-[#007AFF]/5 p-4 text-[14px] leading-snug text-[#004999]"
+            className="mt-4 flex items-start gap-2 rounded-2xl border border-brand-600/20 bg-brand-600/5 p-4 text-[14px] leading-snug text-brand-800"
           >
             <span aria-hidden className="text-[18px] leading-none">📐</span>
             <span>
@@ -1279,7 +1279,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             </span>
           </div>
 
-          <section className="mt-6 rounded-2xl border border-gray-100 bg-white p-5">
+          <section className="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
             <h2 className="text-[15px] font-semibold text-gray-900">
               Antes de empezar
             </h2>
@@ -1302,7 +1302,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             type="button"
             data-testid="start-exercise"
             onClick={startSession}
-            className="mt-8 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] text-[18px] font-semibold text-white active:bg-[#005BB5]"
+            className="mt-8 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 text-[18px] font-semibold text-white active:bg-brand-800"
           >
             <Camera size={20} strokeWidth={2.4} aria-hidden /> Empezar
           </button>
@@ -1390,7 +1390,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             data-testid="rest-screen"
             className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 bg-black/80 px-6 text-center"
           >
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#34C759]/20 text-[#34C759]">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/20 text-brand-300">
               <CheckCircle2 size={40} strokeWidth={2.2} aria-hidden />
             </div>
             <div>
@@ -1406,7 +1406,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
               type="button"
               data-testid="start-next-set"
               onClick={resumeSet}
-              className="mt-2 flex h-14 w-full max-w-[320px] items-center justify-center rounded-2xl bg-[#007AFF] text-[18px] font-semibold text-white active:bg-[#005BB5]"
+              className="mt-2 flex h-14 w-full max-w-[320px] items-center justify-center rounded-2xl bg-brand-600 text-[18px] font-semibold text-white active:bg-brand-800"
             >
               Empezar serie {currentSet + 1}
             </button>
@@ -1456,7 +1456,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
                 {measuringLabel ? (
                   <div
                     data-testid="measuring-finger"
-                    className="mt-1 text-[12px] text-[#FF9F0A]"
+                    className="mt-1 text-[12px] text-heat-300"
                   >
                     Midiendo: {measuringLabel}
                   </div>
@@ -1509,12 +1509,12 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
                 <div className="relative mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-gray-200">
                   {/* Positive (flexion) fill — blue, grows rightward from center. */}
                   <div
-                    className="absolute left-1/2 top-0 h-full rounded-r-full bg-[#007AFF] transition-[width] duration-150"
+                    className="absolute left-1/2 top-0 h-full rounded-r-full bg-brand-600 transition-[width] duration-150"
                     style={{ width: `${positiveFillPct / 2}%` }}
                   />
                   {/* Negative (hyperextension) sliver — red, grows leftward from center. */}
                   <div
-                    className="absolute right-1/2 top-0 h-full rounded-l-full bg-[#FF3B30] transition-[width] duration-150"
+                    className="absolute right-1/2 top-0 h-full rounded-l-full bg-heat-400 transition-[width] duration-150"
                     style={{ width: `${negativeFillPct / 2}%` }}
                   />
                   {/* Center tick. */}
@@ -1582,7 +1582,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
                     </div>
                     <div className="relative h-16 w-2 overflow-hidden rounded-full bg-gray-200">
                       <div
-                        className="absolute bottom-0 left-0 w-full rounded-full bg-[#007AFF] transition-[height] duration-150"
+                        className="absolute bottom-0 left-0 w-full rounded-full bg-brand-600 transition-[height] duration-150"
                         style={{ height: `${pct}%` }}
                       />
                     </div>
@@ -1602,7 +1602,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             key={toast.id}
             data-testid="coaching-toast"
             onClick={dismissToast}
-            className="absolute bottom-[max(2rem,env(safe-area-inset-bottom))] left-1/2 z-30 max-w-[88%] -translate-x-1/2 rounded-2xl bg-[#007AFF] px-5 py-3 text-center text-[15px] font-semibold text-white shadow-xl"
+            className="absolute bottom-[max(2rem,env(safe-area-inset-bottom))] left-1/2 z-30 max-w-[88%] -translate-x-1/2 rounded-2xl bg-brand-600 px-5 py-3 text-center text-[15px] font-semibold text-white shadow-xl"
           >
             {toast.text}
           </button>
@@ -1614,9 +1614,9 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
   // phase === 'done'
   const repsCompleted = summary?.repsCompleted ?? 0;
   return (
-    <main className="min-h-screen bg-[#F2F2F7]">
+    <main className="min-h-screen bg-gray-50">
       <div className="mx-auto w-full max-w-[520px] px-5 pt-12 pb-16 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#34C759]/10 text-[#34C759]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600">
           <CheckCircle2 size={36} strokeWidth={2.2} aria-hidden />
         </div>
         <h1 className="mt-6 text-[28px] font-semibold tracking-tight text-gray-900">
@@ -1627,7 +1627,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
         </p>
 
         {summary ? (
-          <section className="mt-8 rounded-2xl border border-gray-100 bg-white p-5 text-left">
+          <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 text-left">
             <h2 className="text-[15px] font-semibold text-gray-900">
               Pico medio por dedo
             </h2>
@@ -1668,7 +1668,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             <p className="text-[14px] text-gray-500">Guardando datos…</p>
           ) : null}
           {submitState === 'ok' ? (
-            <p className="inline-flex items-center gap-2 text-[14px] font-medium text-[#34C759]">
+            <p className="inline-flex items-center gap-2 text-[14px] font-medium text-brand-600">
               <CheckCircle2 size={16} aria-hidden /> Datos guardados
             </p>
           ) : null}
@@ -1693,7 +1693,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
 
         <Link
           href={`/p/${token}`}
-          className="mt-10 flex h-12 w-full items-center justify-center rounded-2xl bg-[#007AFF] text-[17px] font-semibold text-white"
+          className="mt-10 flex h-12 w-full items-center justify-center rounded-2xl bg-brand-600 text-[17px] font-semibold text-white"
         >
           Volver a inicio
         </Link>
