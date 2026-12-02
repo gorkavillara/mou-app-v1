@@ -87,7 +87,7 @@ export function ProgressionChart({ data }: Props) {
   const series = useMemo(() => data?.series ?? [], [data]);
   const hasAnyPoints = series.some((s) => s.points.length > 0);
 
-  const { chartData, seriesMeta, hasExtension, yMax, xTickInterval } = useMemo(() => {
+  const { chartData, seriesMeta, hasExtension, yMax } = useMemo(() => {
     // Merge per-series (joint × finger) points into a single row keyed by day
     // so Recharts can render multiple lines on the same X axis.
     const dayMap = new Map<string, ChartRow>();
@@ -124,15 +124,11 @@ export function ProgressionChart({ data }: Props) {
 
     const cap = Math.min(Y_AXIS_CAP, Math.max(20, Math.ceil(maxValue / 10) * 10));
 
-    // For wide windows, only label every 3rd tick to avoid crowding.
-    const interval = sorted.length > 30 ? 2 : 0;
-
     return {
       chartData: sorted,
       seriesMeta: metaList,
       hasExtension: extensionPresent,
       yMax: cap,
-      xTickInterval: interval,
     };
   }, [series]);
 
@@ -149,13 +145,12 @@ export function ProgressionChart({ data }: Props) {
   return (
     <div className="w-full">
       {/* Mobile (default) chart */}
-      <div className="sm:hidden h-55">
+      <div className="sm:hidden h-80">
         <ChartInner
           data={chartData}
           seriesMeta={seriesMeta}
           hasExtension={hasExtension}
           yMax={yMax}
-          xTickInterval={xTickInterval}
         />
       </div>
       {/* Desktop chart */}
@@ -165,7 +160,6 @@ export function ProgressionChart({ data }: Props) {
           seriesMeta={seriesMeta}
           hasExtension={hasExtension}
           yMax={yMax}
-          xTickInterval={xTickInterval}
         />
       </div>
     </div>
@@ -177,18 +171,16 @@ function ChartInner({
   seriesMeta,
   hasExtension,
   yMax,
-  xTickInterval,
 }: {
   data: ChartRow[];
   seriesMeta: SeriesMeta[];
   hasExtension: boolean;
   yMax: number;
-  xTickInterval: number;
 }) {
   const yMin = hasExtension ? -20 : 0;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data} margin={{ top: 12, right: 12, left: -10, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 12, right: 24, left: 0, bottom: 0 }}>
         <defs>
           {seriesMeta.map((m, idx) => {
             const color = colorForJoint(m.joint, idx);
@@ -204,7 +196,9 @@ function ChartInner({
         <XAxis
           dataKey="day"
           tickFormatter={formatDayLabel}
-          interval={xTickInterval}
+          // Recharts drops labels that would collide; first and last always show.
+          interval="preserveStartEnd"
+          minTickGap={12}
           stroke="#8796A6"
           tick={{ fontSize: 11 }}
           tickLine={false}
@@ -238,9 +232,16 @@ function ChartInner({
         />
         <Legend
           verticalAlign="top"
-          height={28}
           iconType="circle"
           wrapperStyle={{ fontSize: 12, paddingBottom: 4 }}
+          formatter={(name) => {
+            const [label, kind] = String(name).split('|');
+            return (
+              <span style={{ color: '#3F4F60' }}>
+                {label} · {kind === 'ext' ? 'extensión' : 'flexión'}
+              </span>
+            );
+          }}
         />
         {seriesMeta.map((m, idx) => {
           const color = colorForJoint(m.joint, idx);
