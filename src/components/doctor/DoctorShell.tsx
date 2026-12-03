@@ -27,8 +27,8 @@ export function DoctorShell({ doctor, children }: { doctor: Doctor; children: Re
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <MouLogo />
-            <span className="hidden sm:inline font-mono text-[11px] font-medium tracking-wide text-brand-600 border-l border-gray-200 pl-3">
-              ESTUDIO PILOTO
+            <span className="hidden sm:inline font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600 border-l border-gray-200 pl-3">
+              Estudio piloto
             </span>
             <span className="text-sm text-gray-600 truncate">{doctor.external_label}</span>
           </div>

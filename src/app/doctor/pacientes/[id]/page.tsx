@@ -189,15 +189,15 @@ function Section({
 }) {
   return (
     <section className="bg-white border border-gray-200 rounded-2xl p-5">
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex items-center gap-[11.34px] mb-4">
         <span
           aria-hidden
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 font-mono text-[13px] font-medium text-white"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500 font-mono text-[13.33px] font-medium leading-[1.55] tracking-[-0.36px] text-white"
         >
-          {number}
+          {number}.
         </span>
-        <h2 className="text-[17px] font-semibold tracking-tight text-gray-900">{title}</h2>
-        <span aria-hidden className="h-px flex-1 bg-gray-200" />
+        <h2 className="text-[18px] font-semibold leading-[1.55] tracking-[-0.02em] text-gray-900">{title}</h2>
+        <span aria-hidden className="h-[1.125px] flex-1 bg-gray-200" />
         {actions}
       </div>
       {children}
@@ -234,8 +234,8 @@ function AccessSection({
 
         <div className="flex-1 min-w-0 space-y-3">
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 mb-1">
-              URL del paciente
+            <p className="font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600 mb-1">
+              URL del paciente:
             </p>
             <p className="text-sm text-gray-900 break-all bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 font-mono">
               {accessUrl}
@@ -349,7 +349,7 @@ function AdherenceCard({
 }) {
   return (
     <div className="rounded-xl bg-gray-50 border border-gray-200 p-4">
-      <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">{label}</p>
+      <p className="font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600">{label}</p>
       <p className="font-mono text-[28px] font-semibold tabular-nums tracking-tight text-gray-900 mt-1">
         {pct != null ? `${Math.round(pct)}%` : '—'}
       </p>
@@ -385,7 +385,7 @@ function SessionsSection({ sessions }: { sessions: SessionRow[] }) {
       <div className="overflow-x-auto -mx-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">
+            <tr className="text-left font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600">
               <th className="px-2 py-2 font-medium">Fecha</th>
               <th className="px-2 py-2 font-medium">Ejercicio</th>
               <th className="px-2 py-2 font-medium">Reps</th>

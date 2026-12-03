@@ -34,6 +34,17 @@ const FINGER_SEGMENTS: Segment[] = [
   [228.5, 156.4, 232, 135.6, 16.5],
 ];
 
+/** Nail at each fingertip: thin ring drawn over the finger. Width = inner white stroke. */
+const NAIL_SEGMENTS: Segment[] = [
+  [45.7, 239.3, 39.1, 223.9, 13.2],
+  [89.5, 114, 88.9, 105.4, 11.4],
+  [139.3, 92, 139.4, 82.7, 12],
+  [188.5, 105.1, 189.1, 96.1, 11.1],
+  [230.2, 146, 231.5, 138.5, 9.9],
+];
+const NAIL_OUTLINE_EXTRA = 1.2;
+const NAIL_OUTLINE_OPACITY = 0.7;
+
 /** Metacarpals from the wrist to each MCP: only the thin skeleton line. */
 const METACARPALS: Segment[] = [
   [130, 372, 103, 207, 1],
@@ -79,6 +90,12 @@ export function HandArt({ className }: HandArtProps) {
         <path d={PALM_PATH} fill="#fff" stroke="#fff" strokeWidth={8} strokeLinejoin="round" />
         {FINGER_SEGMENTS.map(([x1, y1, x2, y2, w]) => (
           <line key={`f${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeWidth={w} />
+        ))}
+        {NAIL_SEGMENTS.map(([x1, y1, x2, y2, w]) => (
+          <g key={`n${x1}-${y1}`}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={OUTLINE_COLOR} strokeOpacity={NAIL_OUTLINE_OPACITY} strokeWidth={w + NAIL_OUTLINE_EXTRA} />
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeWidth={w} />
+          </g>
         ))}
         <g stroke={BONE_COLOR} strokeOpacity={0.55} strokeWidth={1} fill="none">
           {[...FINGER_SEGMENTS, ...METACARPALS].map(([x1, y1, x2, y2]) => (
