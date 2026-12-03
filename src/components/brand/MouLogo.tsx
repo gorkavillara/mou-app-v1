@@ -9,10 +9,10 @@ type MouLogoProps = {
 /** Marca + palabra "mou", como en la cabecera de la memoria del estudio. */
 export function MouLogo({ withWordmark = true, className }: MouLogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className ?? ''}`}>
-      <MouMark className="h-8 w-8" />
+    <span className={`inline-flex items-center gap-[9px] ${className ?? ''}`}>
+      <MouMark className="h-[34px] w-[34px]" />
       {withWordmark && (
-        <span className="text-[22px] font-semibold leading-none tracking-[-0.04em] text-gray-900">
+        <span className="text-[22.67px] font-semibold leading-none tracking-[-0.04em] text-gray-900">
           mou
         </span>
       )}

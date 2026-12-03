@@ -63,7 +63,7 @@ export function PrintableQRSheet({ externalId, qrSrc, issuedAt }: Props) {
           />
         </div>
         <p className="text-center text-base text-gray-700">
-          <span className="font-mono text-sm font-medium uppercase tracking-wide text-brand-600">ID paciente</span>{' '}
+          <span className="font-mono text-sm font-medium tracking-[0.02em] text-brand-600">ID paciente:</span>{' '}
           <span className="font-mono">{externalId}</span>
         </p>
         <p className="text-center text-sm text-gray-500">
@@ -71,7 +71,7 @@ export function PrintableQRSheet({ externalId, qrSrc, issuedAt }: Props) {
         </p>
       </div>
 
-      <footer className="font-mono text-center text-xs uppercase tracking-[0.2em] text-gray-400">
+      <footer className="font-mono text-center text-xs tracking-[0.02em] text-gray-400">
         Estudio piloto MOU · rehabilitación de la mano
       </footer>
     </section>

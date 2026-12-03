@@ -52,7 +52,7 @@ export default async function DoctorPatientsPage({
   return (
     <div className="space-y-4">
       <header className="space-y-1">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600">
+        <p className="font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600">
           Estudio piloto MOU
         </p>
         <h1 className="text-[28px] font-semibold tracking-[-0.03em]">Pacientes</h1>
