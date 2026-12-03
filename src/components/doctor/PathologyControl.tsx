@@ -85,7 +85,7 @@ export function PathologyControl({ patientId, pathologyCode }: Props) {
             value={draft}
             disabled={saving}
             onChange={(e) => setDraft(e.target.value as PathologyCode | '')}
-            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 focus:border-[#007AFF] focus:outline-none disabled:opacity-50"
+            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 focus:border-brand-600 focus:outline-none disabled:opacity-50"
           >
             <option value="">Sin especificar</option>
             <option value="flexor">Flexor</option>
@@ -98,7 +98,7 @@ export function PathologyControl({ patientId, pathologyCode }: Props) {
             data-testid="pathology-save"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-[#007AFF] text-white hover:bg-[#0069D9] disabled:opacity-50"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
           >
             <Check size={15} />
           </button>
@@ -124,7 +124,7 @@ export function PathologyControl({ patientId, pathologyCode }: Props) {
         data-testid="pathology-line"
         className={
           pathology
-            ? 'inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-blue-50 text-blue-700'
+            ? 'inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-brand-50 text-brand-700'
             : 'inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-gray-100 text-gray-500'
         }
       >

@@ -22,21 +22,21 @@ type Props = {
 };
 
 /**
- * One iOS-blue colour ramp shared between joints. Order matches the most
+ * One brand-teal colour ramp shared between joints. Order matches the most
  * common joints in the Fase 1 catalog (wrist + finger MCP/PIP/DIP).
  *
- * We deliberately stick to the brand blue family: clinical context favours
+ * We deliberately stick to the brand teal family: clinical context favours
  * legibility and one shared palette over rainbow charts. Tooltip carries the
  * joint label so colour ambiguity is not a UX problem.
  */
 const JOINT_COLORS: Record<string, string> = {
-  wrist: '#007AFF',
-  MCP: '#0A84FF',
-  PIP: '#5AC8FA',
-  DIP: '#0040A8',
+  wrist: '#00A3A1',
+  MCP: '#007F7D',
+  PIP: '#4DBDB9',
+  DIP: '#0B4140',
 };
 
-const FALLBACK_COLOR = '#007AFF';
+const FALLBACK_COLOR = '#00A3A1';
 
 const Y_AXIS_CAP = 110;
 
@@ -87,7 +87,7 @@ export function ProgressionChart({ data }: Props) {
   const series = useMemo(() => data?.series ?? [], [data]);
   const hasAnyPoints = series.some((s) => s.points.length > 0);
 
-  const { chartData, seriesMeta, hasExtension, yMax, xTickInterval } = useMemo(() => {
+  const { chartData, seriesMeta, hasExtension, yMax } = useMemo(() => {
     // Merge per-series (joint × finger) points into a single row keyed by day
     // so Recharts can render multiple lines on the same X axis.
     const dayMap = new Map<string, ChartRow>();
@@ -124,15 +124,11 @@ export function ProgressionChart({ data }: Props) {
 
     const cap = Math.min(Y_AXIS_CAP, Math.max(20, Math.ceil(maxValue / 10) * 10));
 
-    // For wide windows, only label every 3rd tick to avoid crowding.
-    const interval = sorted.length > 30 ? 2 : 0;
-
     return {
       chartData: sorted,
       seriesMeta: metaList,
       hasExtension: extensionPresent,
       yMax: cap,
-      xTickInterval: interval,
     };
   }, [series]);
 
@@ -149,13 +145,12 @@ export function ProgressionChart({ data }: Props) {
   return (
     <div className="w-full">
       {/* Mobile (default) chart */}
-      <div className="sm:hidden h-55">
+      <div className="sm:hidden h-80">
         <ChartInner
           data={chartData}
           seriesMeta={seriesMeta}
           hasExtension={hasExtension}
           yMax={yMax}
-          xTickInterval={xTickInterval}
         />
       </div>
       {/* Desktop chart */}
@@ -165,7 +160,6 @@ export function ProgressionChart({ data }: Props) {
           seriesMeta={seriesMeta}
           hasExtension={hasExtension}
           yMax={yMax}
-          xTickInterval={xTickInterval}
         />
       </div>
     </div>
@@ -177,18 +171,16 @@ function ChartInner({
   seriesMeta,
   hasExtension,
   yMax,
-  xTickInterval,
 }: {
   data: ChartRow[];
   seriesMeta: SeriesMeta[];
   hasExtension: boolean;
   yMax: number;
-  xTickInterval: number;
 }) {
   const yMin = hasExtension ? -20 : 0;
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data} margin={{ top: 12, right: 12, left: -10, bottom: 0 }}>
+      <LineChart data={data} margin={{ top: 12, right: 24, left: 0, bottom: 0 }}>
         <defs>
           {seriesMeta.map((m, idx) => {
             const color = colorForJoint(m.joint, idx);
@@ -200,32 +192,34 @@ function ChartInner({
             );
           })}
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F2" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#E9EEF3" vertical={false} />
         <XAxis
           dataKey="day"
           tickFormatter={formatDayLabel}
-          interval={xTickInterval}
-          stroke="#9CA3AF"
+          // Recharts drops labels that would collide; first and last always show.
+          interval="preserveStartEnd"
+          minTickGap={12}
+          stroke="#8796A6"
           tick={{ fontSize: 11 }}
           tickLine={false}
-          axisLine={{ stroke: '#E5E7EB' }}
+          axisLine={{ stroke: '#DCE3EA' }}
         />
         <YAxis
           domain={[yMin, yMax]}
-          stroke="#9CA3AF"
+          stroke="#8796A6"
           tick={{ fontSize: 11 }}
           tickLine={false}
-          axisLine={{ stroke: '#E5E7EB' }}
+          axisLine={{ stroke: '#DCE3EA' }}
           tickFormatter={(v) => `${v}°`}
           width={42}
         />
         <Tooltip
           contentStyle={{
             background: 'white',
-            border: '1px solid #E5E7EB',
+            border: '1px solid #DCE3EA',
             borderRadius: 12,
             fontSize: 12,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+            boxShadow: '0 4px 12px rgba(15,30,46,0.06)',
           }}
           labelFormatter={(value) => formatTooltipDay(String(value))}
           formatter={(value, name) => {
@@ -238,9 +232,16 @@ function ChartInner({
         />
         <Legend
           verticalAlign="top"
-          height={28}
           iconType="circle"
           wrapperStyle={{ fontSize: 12, paddingBottom: 4 }}
+          formatter={(name) => {
+            const [label, kind] = String(name).split('|');
+            return (
+              <span style={{ color: '#3F4F60' }}>
+                {label} · {kind === 'ext' ? 'extensión' : 'flexión'}
+              </span>
+            );
+          }}
         />
         {seriesMeta.map((m, idx) => {
           const color = colorForJoint(m.joint, idx);

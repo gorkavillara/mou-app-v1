@@ -87,7 +87,7 @@ export function FingerStatusControl({ patientId, injuredFingers }: Props) {
             data-testid="finger-status-save"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-[#007AFF] text-white hover:bg-[#0069D9] disabled:opacity-50"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
           >
             <Check size={15} />
           </button>

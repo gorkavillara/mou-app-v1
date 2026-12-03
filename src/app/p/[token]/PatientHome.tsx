@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Hand } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { MouLogo } from '@/components/brand/MouLogo';
 import { ExerciseAnimation } from '@/components/exercise-animation';
 import type { PatientHomePayload } from './types';
 
@@ -66,16 +67,11 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
       : `Sesión ${completed + 1} de ${target}`;
 
   return (
-    <main className="min-h-screen bg-[#F2F2F7] text-gray-900">
+    <main className="min-h-screen bg-gray-50 text-gray-900">
       <div className="mx-auto w-full max-w-[520px] px-5 pt-8 pb-16">
         {/* Top bar */}
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#007AFF] text-white">
-              <Hand size={18} strokeWidth={2.2} aria-hidden />
-            </span>
-            <span className="text-[17px] font-semibold tracking-tight">Mou</span>
-          </div>
+        <header className="flex items-center justify-between border-b border-gray-200 pb-5">
+          <MouLogo />
           <span className="text-[13px] text-gray-500" aria-label="Fecha de hoy">
             {formatToday()}
           </span>
@@ -83,21 +79,21 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
 
         {/* Progress headline */}
         <section className="mt-8" data-testid="patient-progress">
-          <p className="text-[13px] font-medium uppercase tracking-wider text-[#007AFF]">
+          <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-brand-600">
             Hoy
           </p>
-          <h1 className="mt-1 text-[28px] font-semibold tracking-tight">
+          <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-[-0.03em]">
             {sessionLabel}
           </h1>
           <p className="mt-2 text-[15px] text-gray-600">
-            Paciente {patient.external_id}
+            Paciente <span className="font-mono font-medium text-gray-900">{patient.external_id}</span>
           </p>
         </section>
 
         {/* Prescriptions */}
         <section className="mt-8 space-y-4" data-testid="prescriptions-list">
           {prescriptions.length === 0 ? (
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 text-center text-gray-600">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-600">
               No tienes ejercicios prescritos hoy.
             </div>
           ) : (
@@ -107,7 +103,7 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
               return (
                 <article
                   key={p.id}
-                  className="rounded-2xl border border-gray-100 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                  className="rounded-2xl border border-gray-200 bg-white p-5"
                   data-testid={`prescription-${p.id}`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -116,7 +112,7 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
                         {exercise?.name ?? 'Ejercicio'}
                       </h2>
                       <p
-                        className="mt-1 text-[14px] font-semibold text-[#007AFF]"
+                        className="mt-1 text-[14px] font-semibold text-brand-600"
                         data-testid={`dose-${p.id}`}
                       >
                         {doseText}
@@ -138,7 +134,7 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
                     <Link
                       href={`/p/${token}/exercise/${p.id}`}
                       data-testid={`start-${p.id}`}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#007AFF] text-[17px] font-semibold text-white transition active:bg-[#005BB5]"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-[17px] font-semibold text-white transition hover:bg-brand-700 active:bg-brand-800"
                     >
                       Empezar
                       <ArrowRight size={18} strokeWidth={2.4} aria-hidden />

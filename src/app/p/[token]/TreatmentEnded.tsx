@@ -1,3 +1,6 @@
+import { HandArt } from '@/components/brand/HandArt';
+import { MouLogo } from '@/components/brand/MouLogo';
+
 /**
  * 410 view — patient has been discharged or every prescription has expired.
  * Intentionally has no link to anything internal: the URL is the patient's
@@ -7,7 +10,9 @@ export function TreatmentEnded() {
   return (
     <main className="min-h-screen bg-white flex items-center justify-center px-6">
       <div className="max-w-sm text-center">
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-500 text-3xl">
+        <MouLogo className="mb-10" />
+        <HandArt className="mx-auto mb-6 h-44 w-auto" />
+        <div className="mx-auto w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center text-brand-600 text-3xl">
           {/* check, no emoji */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -24,7 +29,7 @@ export function TreatmentEnded() {
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </div>
-        <h1 className="mt-6 text-2xl font-semibold text-gray-900 tracking-tight">
+        <h1 className="mt-6 text-[26px] font-semibold leading-tight text-gray-900 tracking-[-0.03em]">
           Tu rehabilitación ha terminado
         </h1>
         <p className="mt-3 text-gray-600 leading-relaxed">

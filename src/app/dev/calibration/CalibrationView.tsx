@@ -167,7 +167,7 @@ function toChirality(categoryName?: string): HandChirality | undefined {
 }
 
 /** Colors for the "what is measured" overlay. */
-const PROXIMAL_COLOR = '#007AFF'; // blue — proximal segment of the joint
+const PROXIMAL_COLOR = '#00A3A1'; // brand teal — proximal segment of the joint
 const DISTAL_COLOR = '#FB923C'; // orange — distal segment of the joint
 const ARC_COLOR = '#FACC15'; // yellow — vertex arc
 
@@ -1025,7 +1025,7 @@ export function CalibrationView() {
               <strong>goniómetro real</strong>. Se mide el ángulo entre el{' '}
               {jointMeta.proximalLabel} y la {jointMeta.distalLabel}.
             </p>
-            <p className="mt-2 rounded-lg bg-blue-50 p-2 text-[12px] leading-relaxed text-blue-800">
+            <p className="mt-2 rounded-lg bg-brand-50 p-2 text-[12px] leading-relaxed text-brand-800">
               Coloca la mano <strong>de perfil</strong> a la cámara: el ángulo se
               mide en el plano de la imagen. El dedo debe verse completo.
             </p>
@@ -1033,7 +1033,7 @@ export function CalibrationView() {
               <button
                 type="button"
                 onClick={start}
-                className="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-[#007AFF] px-4 text-[14px] font-semibold text-white"
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-xl bg-brand-600 px-4 text-[14px] font-semibold text-white"
               >
                 Iniciar cámara
               </button>
@@ -1075,7 +1075,7 @@ export function CalibrationView() {
                     className={
                       'h-9 flex-1 rounded-xl px-2 text-[13px] font-semibold ' +
                       (active
-                        ? 'bg-[#007AFF] text-white'
+                        ? 'bg-brand-600 text-white'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200')
                     }
                   >
@@ -1099,7 +1099,7 @@ export function CalibrationView() {
                     className={
                       'h-9 flex-1 rounded-xl px-2 text-[13px] font-semibold ' +
                       (active
-                        ? 'bg-[#007AFF] text-white'
+                        ? 'bg-brand-600 text-white'
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200')
                     }
                   >
@@ -1119,11 +1119,11 @@ export function CalibrationView() {
                   {typeof targetRaw === 'number' ? `${targetRaw.toFixed(1)}°` : '—'}
                 </p>
               </div>
-              <div className="rounded-xl bg-blue-50 p-3 text-center">
-                <p className="text-[11px] uppercase tracking-wide text-blue-500">
+              <div className="rounded-xl bg-brand-50 p-3 text-center">
+                <p className="text-[11px] uppercase tracking-wide text-brand-500">
                   {targetJoint} normalizado
                 </p>
-                <p className="mt-1 font-mono text-[26px] font-semibold tabular-nums text-blue-700">
+                <p className="mt-1 font-mono text-[26px] font-semibold tabular-nums text-brand-700">
                   {typeof targetNorm === 'number' ? `${targetNorm.toFixed(1)}°` : '—'}
                 </p>
               </div>
@@ -1192,7 +1192,7 @@ export function CalibrationView() {
                   key={joint}
                   className={
                     'text-right font-semibold ' +
-                    (joint === targetJoint ? 'text-[#007AFF]' : '')
+                    (joint === targetJoint ? 'text-brand-600' : '')
                   }
                 >
                   {joint}
@@ -1237,14 +1237,14 @@ export function CalibrationView() {
                   value={clinicalInput}
                   onChange={(e) => setClinicalInput(e.target.value)}
                   placeholder={`p.ej. 0, ${Math.round(clinicalMax / 2)}, ${clinicalMax}`}
-                  className="mt-1 h-10 w-full rounded-xl border border-gray-200 px-3 text-[14px] tabular-nums outline-none focus:border-[#007AFF]"
+                  className="mt-1 h-10 w-full rounded-xl border border-gray-200 px-3 text-[14px] tabular-nums outline-none focus:border-brand-600"
                 />
               </label>
               <button
                 type="button"
                 disabled={!detected || clinicalInput.trim() === ''}
                 onClick={capturePoint}
-                className="h-10 rounded-xl bg-[#007AFF] px-4 text-[13px] font-semibold text-white disabled:bg-gray-200 disabled:text-gray-500"
+                className="h-10 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white disabled:bg-gray-200 disabled:text-gray-500"
               >
                 Capturar punto
               </button>
@@ -1355,7 +1355,7 @@ export function CalibrationView() {
               medida; escribe el ángulo clínico que anotó el cirujano y añádelo a
               los mismos puntos del ajuste.
             </p>
-            <p className="mt-2 rounded-lg bg-blue-50 p-2 text-[12px] leading-relaxed text-blue-800">
+            <p className="mt-2 rounded-lg bg-brand-50 p-2 text-[12px] leading-relaxed text-brand-800">
               Las fotos se procesan para la selección actual (
               <strong>
                 {targetConfig.label} · {targetJoint}
@@ -1374,7 +1374,7 @@ export function CalibrationView() {
                   void handlePhotoFiles(e.target.files);
                   e.target.value = '';
                 }}
-                className="block w-full text-[12px] text-gray-700 file:mr-3 file:h-9 file:cursor-pointer file:rounded-xl file:border-0 file:bg-[#007AFF] file:px-4 file:text-[13px] file:font-semibold file:text-white"
+                className="block w-full text-[12px] text-gray-700 file:mr-3 file:h-9 file:cursor-pointer file:rounded-xl file:border-0 file:bg-brand-600 file:px-4 file:text-[13px] file:font-semibold file:text-white"
               />
             </div>
             {processingPhotos ? (
@@ -1447,7 +1447,7 @@ function FingerJointsRow({
 }: FingerJointsRowProps) {
   const cell = (v: number | undefined) =>
     typeof v === 'number' ? `${v.toFixed(1)}°` : '—';
-  const rowClass = highlightFinger ? 'font-semibold text-[#007AFF]' : 'text-gray-700';
+  const rowClass = highlightFinger ? 'font-semibold text-brand-600' : 'text-gray-700';
   return (
     <>
       <span className={rowClass}>{label}</span>
@@ -1458,7 +1458,7 @@ function FingerJointsRow({
             key={joint}
             className={
               'text-right tabular-nums ' +
-              (isTargetCell ? 'font-semibold text-[#007AFF]' : 'text-gray-400')
+              (isTargetCell ? 'font-semibold text-brand-600' : 'text-gray-400')
             }
           >
             {cell(angles?.[joint])}
@@ -1649,14 +1649,14 @@ function PhotoCard({
                 value={photo.clinicalInput}
                 onChange={(e) => onClinicalChange(e.target.value)}
                 placeholder={`p.ej. 0, ${Math.round(clinicalMax / 2)}, ${clinicalMax}`}
-                className="mt-1 h-9 w-full rounded-xl border border-gray-200 px-2 text-[13px] tabular-nums outline-none focus:border-[#007AFF]"
+                className="mt-1 h-9 w-full rounded-xl border border-gray-200 px-2 text-[13px] tabular-nums outline-none focus:border-brand-600"
               />
             </label>
             <button
               type="button"
               disabled={photo.raw === null || photo.clinicalInput.trim() === ''}
               onClick={onAddPoint}
-              className="h-9 rounded-xl bg-[#007AFF] px-3 text-[12px] font-semibold text-white disabled:bg-gray-200 disabled:text-gray-500"
+              className="h-9 rounded-xl bg-brand-600 px-3 text-[12px] font-semibold text-white disabled:bg-gray-200 disabled:text-gray-500"
             >
               Añadir punto
             </button>

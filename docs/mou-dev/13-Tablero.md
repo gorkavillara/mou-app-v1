@@ -7,6 +7,7 @@ mou-board-version: 1
 
 ## 📥 Backlog
 
+- [ ] **F-15** [P2] Modo oscuro completo en panel doctor — **parada 2026-12-02**: Gorka quiere sólo modo claro (D18) #frontend
 - [ ] **B-17** [P1] Documento legal para director médico (Gorka). Borradores listos en `legal/`: [[carta-direccion-hospital|carta]], [[consentimiento-informado|hoja de información + consentimiento]] y [[anexo-tratamiento-datos|anexo técnico de tratamiento de datos]]. **Bloqueado por 5 decisiones que no son técnicas** y que hay que resolver con el hospital: (1) quién es el responsable del tratamiento y si hace falta contrato de encargo art. 28 con Mou; (2) región del proyecto Supabase (si no es UE, transferencia internacional); (3) plazo de conservación; (4) contactos reales del responsable y del DPD; (5) si procede comité de ética/EIPD. ⚠️ Corregida en la carta la frase «no se tratarán datos reales ni personales»: los datos están **seudonimizados, no anonimizados**, y siguen siendo datos de salud bajo RGPD — decirle lo contrario al DPD nos deja en mal lugar. Los tres documentos necesitan revisión del DPD antes de enviarse #backend
 - [ ] **IA-08** [P1] Indicador en vivo de ángulo durante ejercicio (cubierto por F-13) #ia
 - [ ] **IA-10** [P2] Estimación de calidad de movimiento (velocidad, suavidad) #ia
@@ -27,11 +28,11 @@ mou-board-version: 1
 
 ## 🔧 En curso
 
-- [ ] **F-15** [P2] Modo oscuro completo en panel doctor #frontend
 
 
 ## 🧪 En revisión
 
+- [ ] **F-24** [P1] **Estética de la memoria del estudio en toda la app** (GORA-27, D18): Sora + JetBrains Mono, turquesa, escala de calor, logotipo y mano del PDF; login tipo portada, ficha con secciones numeradas, sólo modo claro #frontend
 - [ ] **OPS-8** [P1] Actualizar dependencias vulnerables (2 críticas): next 16.4.3, jspdf 4.2.1, zod 4.6.7 + `npm audit fix` (0 vulnerabilidades), lint a 0 avisos y `next build` local en verde (el `ReferenceError` de zod desaparece con zod 4.6.x + next 16.4.3). `eslint-plugin-react-hooks` fijado en 7.0.1 vía `overrides` (7.1.1 añade 54 errores en `ExerciseSession`/`CalibrationView`) #infra
 - [ ] **IA-23** [P0] Bug de **lado de la mano** en el signo de flexión (sesión de Javi en iPhone 2026-09-14: índice recto → 28°, MCP a 90° → −30°). IA-18 anclaba el signo sólo a la handedness, pero enseñar la misma mano por el canto del meñique (ulnar) en vez del pulgar (radial) invierte el giro 2D sin cambiar la etiqueta. Fix: `readViewSide()` por profundidad de los nudillos 5/17 + `flexionSignFor(chirality, viewSide)` + seguimiento con histéresis en la sesión; calibración re-ejecutada sin cambios. **Falta**: que Javi lo valide en el iPhone y un set de fotos de goniómetro por el lado ulnar (ver [[12-Convencion-angular]]) #ia
 - [ ] **IA-24** [P0] **Motor exacto contra el goniómetro** en todas las imágenes del cirujano (petición de Gorka 2026-09-16). (1) Bug de proporción: los ángulos se medían en coordenadas normalizadas, deformados según el aspecto de cada imagen/vídeo → ahora `toImagePixels` + ángulo 2D en el plano de imagen (el mejor de 4 métodos comparados). (2) Calibración por **tabla a tramos** que pasa por cada punto de goniómetro, con tabla propia del **pulgar**; DIP tope 80°→90°. Resultado: **15/15 fotos con error 0°** (`calibrate-from-photos.ts --check` + test) y sesión en vivo de Javi recto −3° / 90° → 90° (antes +28° / −30°). **Falta**: validación de Javi en iPhone y más sujetos/posturas (IA-21) — ver [[12-Convencion-angular]] #ia

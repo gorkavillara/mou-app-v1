@@ -113,7 +113,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
         onClick={() => setOpen(true)}
         disabled={disabled}
         title={disabled ? 'Catálogo de ejercicios no disponible' : ''}
-        className="inline-flex items-center gap-1.5 h-9 px-3 text-sm font-medium text-[#007AFF] hover:bg-blue-50 rounded-lg disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 h-9 px-3 text-sm font-medium text-brand-600 hover:bg-brand-50 rounded-lg disabled:opacity-50"
       >
         <Plus size={16} />
         Añadir ejercicio
@@ -150,7 +150,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
                 id="prescription-exercise"
                 value={exerciseId}
                 onChange={(e) => setExerciseId(e.target.value)}
-                className="w-full h-11 px-3 bg-white border border-[#E5E5EA] rounded-[10px] text-[16px] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+                className="w-full h-11 px-3 bg-white border border-gray-200 rounded-[10px] text-[16px] focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
               >
                 {exercises.map((ex) => (
                   <option key={ex.id} value={ex.id}>
@@ -181,7 +181,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
                   type="date"
                   value={startsOn}
                   onChange={(e) => setStartsOn(e.target.value)}
-                  className="w-full h-11 px-3 bg-white border border-[#E5E5EA] rounded-[10px] text-[16px] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+                  className="w-full h-11 px-3 bg-white border border-gray-200 rounded-[10px] text-[16px] focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
               <div
                 role="radiogroup"
                 aria-label="Final del tratamiento"
-                className="inline-flex items-center bg-[#F2F2F7] p-1 rounded-[10px] w-full"
+                className="inline-flex items-center bg-gray-50 p-1 rounded-[10px] w-full"
               >
                 <button
                   type="button"
@@ -241,7 +241,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
               />
             )}
 
-            <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 text-sm text-blue-900">
+            <div className="bg-brand-50 border border-brand-100 rounded-xl px-3 py-2 text-sm text-brand-900">
               <span className="font-medium">{sets}</span> series ×{' '}
               <span className="font-medium">{reps}</span> reps ×{' '}
               <span className="font-medium">{sessionsPerDay}</span> sesiones/día
@@ -275,7 +275,7 @@ export function NewPrescriptionDialog({ patientId, exercises }: Props) {
             <button
               type="submit"
               disabled={submitting || !exerciseId}
-              className="h-10 px-4 bg-[#007AFF] hover:bg-[#0069D9] active:bg-[#005BB5] disabled:bg-blue-300 text-white text-sm font-semibold rounded-xl"
+              className="h-10 px-4 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 disabled:bg-brand-300 text-white text-sm font-semibold rounded-xl"
             >
               {submitting ? 'Creando…' : 'Añadir'}
             </button>
@@ -316,7 +316,7 @@ function NumberField({
           const n = Number(e.target.value);
           onChange(Number.isFinite(n) ? n : 0);
         }}
-        className="w-full h-11 px-3 bg-white border border-[#E5E5EA] rounded-[10px] text-[16px] focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+        className="w-full h-11 px-3 bg-white border border-gray-200 rounded-[10px] text-[16px] focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
       />
     </div>
   );

@@ -64,7 +64,7 @@ export function PatientsToolbar({
               placeholder="Buscar por ID de paciente"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-10 pl-9 pr-3 bg-white border border-gray-200 rounded-xl text-[15px] placeholder-gray-400 focus:border-[#007AFF] focus:ring-1 focus:ring-[#007AFF] focus:outline-none"
+              className="w-full h-10 pl-9 pr-3 bg-white border border-gray-200 rounded-xl text-[15px] placeholder-gray-400 focus:border-brand-600 focus:ring-1 focus:ring-brand-600 focus:outline-none"
             />
           </div>
 
@@ -79,7 +79,7 @@ export function PatientsToolbar({
                     onClick={() => setStatus(s)}
                     className={
                       active
-                        ? 'px-3 h-8 text-sm font-medium rounded-lg bg-[#007AFF] text-white'
+                        ? 'px-3 h-8 text-sm font-medium rounded-lg bg-brand-600 text-white'
                         : 'px-3 h-8 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900'
                     }
                   >
@@ -93,7 +93,7 @@ export function PatientsToolbar({
               type="button"
               onClick={() => setDialogOpen(true)}
               data-testid="new-patient-btn"
-              className="inline-flex items-center gap-1.5 h-10 px-4 bg-[#007AFF] hover:bg-[#0069D9] active:bg-[#005BB5] text-white text-sm font-semibold rounded-xl whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-10 px-4 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-sm font-semibold rounded-xl whitespace-nowrap"
             >
               <UserPlus size={16} />
               <span>Nuevo paciente</span>

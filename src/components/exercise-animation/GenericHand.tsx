@@ -53,17 +53,17 @@ export function GenericHand({ className }: { className?: string }) {
 
       <defs>
         <radialGradient id="gh-skin" cx="42%" cy="34%" r="78%">
-          <stop offset="0%" stopColor="#FBE7DA" />
-          <stop offset="55%" stopColor="#F2CDB6" />
-          <stop offset="100%" stopColor="#E0AE92" />
+          <stop offset="0%" stopColor="#F1FAFA" />
+          <stop offset="55%" stopColor="#D6F0EE" />
+          <stop offset="100%" stopColor="#B5E3E1" />
         </radialGradient>
         <linearGradient id="gh-finger-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FBE3D4" />
-          <stop offset="100%" stopColor="#EBBC9F" />
+          <stop offset="0%" stopColor="#EEF9F8" />
+          <stop offset="100%" stopColor="#C4E9E6" />
         </linearGradient>
       </defs>
 
-      <g fill="url(#gh-skin)" stroke="#C98E6F" strokeWidth={2.5} strokeLinejoin="round">
+      <g fill="url(#gh-skin)" stroke="#4DBDB9" strokeWidth={2.5} strokeLinejoin="round">
         {/* Palm */}
         <path d="M 70 138 Q 62 170 76 192 Q 92 214 124 212 Q 162 210 174 186 Q 182 168 178 142 Q 176 128 168 128 Q 160 128 158 140 L 158 150 Q 120 156 84 150 Q 76 140 70 138 Z" />
 
@@ -78,27 +78,27 @@ export function GenericHand({ className }: { className?: string }) {
         {/* Index */}
         <g className="gh-finger gh-f-index">
           <rect x="79" y="58" width="20" height="78" rx="10" fill="url(#gh-finger-grad)" />
-          <line x1="80" y1="92" x2="98" y2="92" stroke="#D7A488" strokeWidth={1.5} />
+          <line x1="80" y1="92" x2="98" y2="92" stroke="#8FD3CF" strokeWidth={1.5} />
         </g>
         {/* Middle */}
         <g className="gh-finger gh-f-middle">
           <rect x="107" y="48" width="20" height="86" rx="10" fill="url(#gh-finger-grad)" />
-          <line x1="108" y1="86" x2="126" y2="86" stroke="#D7A488" strokeWidth={1.5} />
+          <line x1="108" y1="86" x2="126" y2="86" stroke="#8FD3CF" strokeWidth={1.5} />
         </g>
         {/* Ring */}
         <g className="gh-finger gh-f-ring">
           <rect x="133" y="56" width="20" height="80" rx="10" fill="url(#gh-finger-grad)" />
-          <line x1="134" y1="92" x2="152" y2="92" stroke="#D7A488" strokeWidth={1.5} />
+          <line x1="134" y1="92" x2="152" y2="92" stroke="#8FD3CF" strokeWidth={1.5} />
         </g>
         {/* Pinky */}
         <g className="gh-finger gh-f-pinky">
           <rect x="158" y="76" width="18" height="66" rx="9" fill="url(#gh-finger-grad)" />
-          <line x1="159" y1="106" x2="175" y2="106" stroke="#D7A488" strokeWidth={1.5} />
+          <line x1="159" y1="106" x2="175" y2="106" stroke="#8FD3CF" strokeWidth={1.5} />
         </g>
       </g>
 
       {/* Wrist band — brand accent */}
-      <rect x="84" y="206" width="72" height="14" rx="7" fill="#007AFF" fillOpacity={0.9} />
+      <rect x="84" y="206" width="72" height="14" rx="7" fill="#00A3A1" fillOpacity={0.9} />
     </svg>
   );
 }

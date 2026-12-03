@@ -111,7 +111,7 @@ export function SurgeryControl({ patientId, surgeryDate, surgeryNote }: Props) {
             value={draftDate}
             disabled={saving}
             onChange={(e) => setDraftDate(e.target.value)}
-            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 focus:border-[#007AFF] focus:outline-none disabled:opacity-50"
+            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 focus:border-brand-600 focus:outline-none disabled:opacity-50"
           />
           <input
             type="text"
@@ -122,7 +122,7 @@ export function SurgeryControl({ patientId, surgeryDate, surgeryNote }: Props) {
             value={draftNote}
             disabled={saving}
             onChange={(e) => setDraftNote(e.target.value)}
-            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 placeholder-gray-400 focus:border-[#007AFF] focus:outline-none disabled:opacity-50 min-w-[12rem]"
+            className="h-8 px-2 text-[12px] bg-white border border-gray-200 rounded-lg text-gray-700 placeholder-gray-400 focus:border-brand-600 focus:outline-none disabled:opacity-50 min-w-[12rem]"
           />
           <button
             type="button"
@@ -130,7 +130,7 @@ export function SurgeryControl({ patientId, surgeryDate, surgeryNote }: Props) {
             data-testid="surgery-save"
             disabled={saving}
             onClick={handleSave}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-[#007AFF] text-white hover:bg-[#0069D9] disabled:opacity-50"
+            className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-brand-600 text-white hover:bg-brand-700 disabled:opacity-50"
           >
             <Check size={15} />
           </button>
@@ -156,7 +156,7 @@ export function SurgeryControl({ patientId, surgeryDate, surgeryNote }: Props) {
       {line ? (
         <span
           data-testid="surgery-line"
-          className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-blue-50 text-blue-700"
+          className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-brand-50 text-brand-700"
         >
           {line}
         </span>
