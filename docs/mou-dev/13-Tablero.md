@@ -41,6 +41,7 @@ mou-board-version: 1
 
 ## ✅ Hecho
 
+- [x] **F-25** [P1] **Paridad píxel a píxel** de la app con la memoria del estudio (GORA-27, D18): uñas de la mano, encabezados numerados «1.», etiquetas mono sin mayúsculas, texto en tinta 1,55 y logotipo a 9 mm ✓ 2026-12-13 (PR #6) #frontend
 - [x] **F-24** [P1] **Estética de la memoria del estudio en toda la app** (GORA-27, D18): Sora + JetBrains Mono, turquesa, escala de calor, logotipo y mano del PDF; login tipo portada, ficha con secciones numeradas, sólo modo claro ✓ 2026-12-03 (PR #4) #frontend
 - [x] **IA-18** [P0] Bug de **quiralidad** en el signo de flexión: el cross-product 2D medía el giro en el espacio de la imagen, así que se invertía al espejar la mano o cambiar de mano (verificado: espejando las 15 fotos de goniómetro se invirtieron las 15 lecturas; handedness cambió en 14/15). En producción hacía que un puño completo se clavara en `clinicalMin` (−30°) en vez de ~90°. Fix: `sign(cross2D) · parity(handedness)` — `HandChirality`, `flexionSignFor()` y quiralidad **suavizada por sesión** (D17) ✓ 2026-09-09 #ia
 - [x] **IA-19** [P0] **Calibración goniométrica por foto** + script reproducible `npx tsx scripts/calibrate-from-photos.ts` (mismo MediaPipe y misma `calculateJointAngles` del producto, en modo IMAGE; ajuste `clinical = m·raw + b`). 15 fotos del cirujano con goniómetro en `docs/mou-dev/calibration/`. Nuevos `JOINT_CALIBRATION`: MCP −11,8/88 · PIP −1,3/76,8 · DIP −8/52,9. **Cierra OPS-1 sólo parcialmente** (ver nota en OPS-1) ✓ 2026-09-09 #ia #infra

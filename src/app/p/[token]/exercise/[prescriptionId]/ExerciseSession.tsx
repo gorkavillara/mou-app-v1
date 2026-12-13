@@ -1218,7 +1218,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
             <ArrowLeft size={18} aria-hidden /> Volver
           </Link>
           <section className="mt-10">
-            <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-brand-600">
+            <p className="font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600">
               Ejercicio
             </p>
             <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-tight text-gray-900">
@@ -1238,7 +1238,7 @@ export function ExerciseSession({ token, prescription, patient }: Props) {
               </p>
             ) : null}
             {exercise.description ? (
-              <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
+              <p className="mt-4 text-[16px] leading-[1.55] text-gray-900">
                 {exercise.description}
               </p>
             ) : null}

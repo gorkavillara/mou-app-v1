@@ -76,8 +76,8 @@ export function LoginPage() {
             <form className="mt-8 space-y-4" onSubmit={handleLogin}>
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="block font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 ml-1">
-                    Correo electrónico
+                  <label htmlFor="email" className="block font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600 ml-1">
+                    Correo electrónico:
                   </label>
                   <input
                     type="email"
@@ -92,8 +92,8 @@ export function LoginPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="password" className="block font-mono text-[11px] font-medium uppercase tracking-wide text-brand-600 ml-1">
-                    Contraseña
+                  <label htmlFor="password" className="block font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600 ml-1">
+                    Contraseña:
                   </label>
                   <input
                     type="password"

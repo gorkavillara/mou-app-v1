@@ -32,7 +32,7 @@ export function TreatmentEnded() {
         <h1 className="mt-6 text-[26px] font-semibold leading-tight text-gray-900 tracking-[-0.03em]">
           Tu rehabilitación ha terminado
         </h1>
-        <p className="mt-3 text-gray-600 leading-relaxed">
+        <p className="mt-3 text-gray-900 leading-[1.55]">
           Gracias por tu constancia durante el tratamiento. Si tu doctor necesita
           que continúes, te dará un nuevo enlace en consulta.
         </p>

@@ -79,7 +79,7 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
 
         {/* Progress headline */}
         <section className="mt-8" data-testid="patient-progress">
-          <p className="font-mono text-[12px] font-medium uppercase tracking-wider text-brand-600">
+          <p className="font-mono text-[12px] font-medium tracking-[0.02em] text-brand-600">
             Hoy
           </p>
           <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-[-0.03em]">
@@ -126,7 +126,7 @@ export function PatientHome({ token, patient, prescriptions, today }: Props) {
                     ) : null}
                   </div>
                   {exercise?.description ? (
-                    <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+                    <p className="mt-3 text-[15px] leading-[1.55] text-gray-900">
                       {exercise.description}
                     </p>
                   ) : null}
